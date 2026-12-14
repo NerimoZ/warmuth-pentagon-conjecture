@@ -4,7 +4,7 @@
 
 [Four-page paper](paper/PentagonCode.pdf) · [Read the proof here](PROOF.md) · [Lean 4 proof](PentagonCode.lean) · [Reproduce the checks](VERIFICATION.md) · [LaTeX](paper/PentagonCode.tex)
 
-A single copy of Warmuth’s class requires three points for unlabeled compression. For a thousand independent copies, **2,001 points suffice and 2,000 are necessary**. The cost of the excess is at most one point across the entire collection.
+A single copy of Warmuth’s class requires three points for unlabeled compression. For a thousand independent copies, **2,001 points suffice and at least 2,000 are necessary**. The cost of the excess is at most one point across the entire collection.
 
 ## The result
 
@@ -34,6 +34,7 @@ The key is a local rule whose cost falls as the number of positive observations 
 |---|---|
 | Can the decoder see a label or a hidden flag? | [Formal interface](PentagonCode.lean#L584-L610) and [printed definitions](checks/Statements.lean) |
 | What proves the bound for all $m$? | [The argument](PROOF.md) and [final theorems](PentagonCode.lean#L692-L725) |
+| Did Lean accept the proof? | [Lean 4.19.0 build, axiom reports and kernel replay](checks/lean.txt) |
 | Can I run the code? | [Encoder and decoder](pentagon.py) and [test record](checks/tests.txt) |
 | Is the result sensitive to the implementation? | [Independent decoder](checks/check_pentagon_three.py) and [symbolic check](checks/all_counts.py) |
 

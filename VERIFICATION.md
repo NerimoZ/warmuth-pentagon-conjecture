@@ -30,6 +30,8 @@ The reference is [Definition 5](https://arxiv.org/pdf/1811.12471#page=2), the cy
 
 ## Formal audit
 
+The [Lean 4.19.0 transcript](checks/lean.txt) records a successful build with warnings treated as errors, 15 axiom reports and a kernel replay of 188 declarations, including 128 theorem declarations. The replay excluded 164 runtime constants and confirmed that no retained declaration referred to them. The transcript replaces the temporary directory name with `<fresh>`.
+
 The driver compiles the proof from source into a fresh temporary directory, placing that directory first on the Lean search path. It then imports the result and checks independently written types for the upper bound, VC dimension, two-sided bounds, limit and negation. The replay utility reads the new object, imports its external dependencies and submits the logical declarations to Lean's kernel again. Runtime-only compiler output is excluded. It checks that no retained declaration refers to those excluded constants. The axiom allowlist is `propext`, `Classical.choice` and `Quot.sound`.
 
 This reuses the same Lean kernel. It is not a second implementation of dependent type theory. Deciding whether the formal statement matches the mathematical question still requires reading the definitions. The executable encoder and its complexity are outside the Lean theorem.

@@ -1,0 +1,48 @@
++ lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
++ lean -j1 -DwarningAsError=true -o <fresh>\PentagonCode.olean PentagonCode.lean
++ lean -j1 -DwarningAsError=true checks/Statements.lean
+def SampleCompression.Pentagon.Occurs : (X → Bool) → Prop :=
+fun g => ∃ i, g i = true ∧ g (i + 1) = false ∧ g (i + 2) = false ∧ g (i + 3) = true
+def SampleCompression.Pentagon.joinClass : {m : ℕ} → World m → Prop :=
+fun {m} h => ∀ (i : Fin m), Occurs fun x => h (i, x)
+def SampleCompression.Pentagon.Realizes : {m : ℕ} → (D : Message m) → ({ x // x ∈ D } → Bool) → Prop :=
+fun {m} D f => ∃ h, joinClass h ∧ ∀ (x : { x // x ∈ D }), h ↑x = f x
+structure SampleCompression.Pentagon.Sample (m : ℕ) : Type
+number of parameters: 1
+fields:
+  SampleCompression.Pentagon.Sample.D : Message m
+  SampleCompression.Pentagon.Sample.labels : { x // x ∈ self.D } → Bool
+  SampleCompression.Pentagon.Sample.valid : Realizes self.D self.labels
+constructor:
+  SampleCompression.Pentagon.Sample.mk {m : ℕ} (D : Message m) (labels : { x // x ∈ D } → Bool)
+    (valid : Realizes D labels) : Sample m
+def SampleCompression.Pentagon.Scheme : ℕ → ℕ → Prop :=
+fun m b =>
+  ∃ enc dec,
+    ∀ (s : Sample m), enc s ⊆ s.D ∧ Finset.card (enc s) ≤ b ∧ ∀ (x : { x // x ∈ s.D }), dec (enc s) ↑x = s.labels x
+def SampleCompression.Pentagon.UCS : ℕ → ℕ :=
+fun m => Nat.find ⋯
+def SampleCompression.Pentagon.Shatters : {m : ℕ} → Message m → Prop :=
+fun {m} D => ∀ (f : { x // x ∈ D } → Bool), Realizes D f
+'SampleCompression.Pentagon.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.local_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.full_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.nonfull_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.dense_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.single_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.cover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.shatter_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.vc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.joined_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.joined_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SampleCompression.Pentagon.strict_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom reports checked 15
++ lean -j1 -DwarningAsError=true --run checks/Replay.lean <fresh>\PentagonCode.olean
+Excluded 164 runtime constants. No logical declaration refers to them.
+Kernel replay passed for 1 modules, 188 constants, 128 theorem declarations.
+Axioms across the replayed declarations #[propext, Quot.sound, Classical.choice]
+Formal audit passed.
