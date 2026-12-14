@@ -47,4 +47,4 @@ This reuses the same Lean kernel. It is not a second implementation of dependent
 
 ## Provenance
 
-The formal proof and encoder originate in Iris checkpoint 028, commit `4671991104211a1301268b7e23a3268e5f28bacb` of the research workspace. The paper is a revised exposition of that draft. The independent set-based decoder, symbolic audit and stress suite are separate checks. [Replay.lean](checks/Replay.lean) adapts the [earlier replay utility](https://github.com/NerimoZ/generally-neighborly-embeddings/blob/272c16992fca333934304749463bfcb2d77e231c/Replay.lean) under its [MIT notice](checks/Replay-LICENSE.txt).
+The formal proof and encoder originate in checkpoint 028, commit `4671991104211a1301268b7e23a3268e5f28bacb` of the research workspace. The paper is a revised exposition of that draft. The independent set-based decoder, symbolic audit and stress suite are separate checks. [Replay.lean](checks/Replay.lean) adapts the [earlier replay utility](https://github.com/NerimoZ/generally-neighborly-embeddings/blob/272c16992fca333934304749463bfcb2d77e231c/Replay.lean) under its [MIT notice](checks/Replay-LICENSE.txt).

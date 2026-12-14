@@ -19,4 +19,4 @@ preferred-citation:
     - name: "nayun (nerimoz)"
   year: 2026
   version: "0.1.0"
-  notes: "Preprint with a Lean formalization. Developed from the Iris research draft."
+  notes: "Preprint with a Lean formalization."

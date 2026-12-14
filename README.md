@@ -44,4 +44,4 @@ The independent decoder covers all **5,451,776** ordered realizable partial samp
 
 D. Pálvölgyi and G. Tardos, *Unlabeled compression schemes exceeding the VC-dimension*, Discrete Applied Mathematics **276** (2020), 102–107. [Journal](https://doi.org/10.1016/j.dam.2019.09.022) · [Preprint](https://arxiv.org/abs/1811.12471). The numbering here follows the preprint.
 
-This work develops the Iris research draft. AI assistance was substantial in the mathematics, formalization, implementation and exposition. Independent expert review is welcome. Please identify the commit you review. No priority claim is made.
+AI assistance was substantial in the initial draft, mathematics, formalization, implementation and exposition. Independent expert review is welcome. Please identify the commit you review. No priority claim is made.

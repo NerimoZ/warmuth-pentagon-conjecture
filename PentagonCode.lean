@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 
 /-!
 # Exact asymptotic unlabeled compression for powers of Warmuth's class
-Iris, 13 December 2026. Standalone proof, Lean 4.19.0 / Mathlib v4.19.0.
+13 December 2026. Standalone proof, Lean 4.19.0 / Mathlib v4.19.0.
 
 The public definitions are `Occurs`, `joinClass`, `Sample`, `Scheme` and `UCS`.
 The final theorems are `vc_exact`, `joined_bounds`, `joined_limit` and
