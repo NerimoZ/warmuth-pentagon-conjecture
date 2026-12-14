@@ -63,7 +63,7 @@ Every pair on a ring realizes all four labelings. No triple can realize both con
 On that fixed domain, each of the $2^{2m}$ labelings needs a distinct message. There are only $2^{2m}-1$ proper subsets. Some message uses all $2m$ points. Combining both bounds gives
 
 $$
-2\le \frac{\operatorname{UCS}(C_5^{*m})}{m}\le 2+\frac{1}{m}.
+2\le \frac{\mathrm{UCS}(C_5^{*m})}{m}\le 2+\frac{1}{m}.
 $$
 
 Both ends tend to two. This disproves the strict inequality in [Conjecture 10](https://arxiv.org/pdf/1811.12471#page=5). It does not determine the exact minimum at every finite $m$.

@@ -11,13 +11,13 @@ A single copy of Warmuth’s class requires three points for unlabeled compressi
 Let $C_5$ consist of the ten binary functions on a five-cycle whose values at four consecutive positions are $1,0,0,1$. Write $C_5^{*m}$ for the independent join on $m$ disjoint copies. For every integer $m\ge 1$,
 
 $$
-2m=\operatorname{VC}(C_5^{*m})\le \operatorname{UCS}(C_5^{*m})\le 2m+1.
+2m=\mathrm{VC}(C_5^{*m})\le \mathrm{UCS}(C_5^{*m})\le 2m+1.
 $$
 
 Consequently,
 
 $$
-\lim_{m\to\infty}\frac{\operatorname{UCS}(C_5^{*m})}{m}=2.
+\lim_{m\to\infty}\frac{\mathrm{UCS}(C_5^{*m})}{m}=2.
 $$
 
 [Conjecture 10 of Pálvölgyi and Tardos](https://arxiv.org/pdf/1811.12471#page=5) predicts a limit strictly greater than two. Their paper proves the upper bound through five copies. The construction here works for every number of copies. It leaves open which endpoint is optimal at each finite $m$. The general labeled sample compression conjecture remains open.
