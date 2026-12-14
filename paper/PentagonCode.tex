@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage{xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A disproof of the Pálvölgyi–Tardos conjecture on powers of Warmuth's pentagon},pdfauthor={nayun (nerimoz)}}
+\definecolor{slate}{HTML}{21365B}
+\definecolor{ink}{HTML}{1B1B26}
+\definecolor{accent}{HTML}{943748}
+\newcommand{\pent}[2]{%
+\begin{tikzpicture}[baseline=-.5ex,scale=.65]
+  \foreach \k in {0,...,4}{\coordinate (p\k) at ({90-72*\k}:1);}
+  \draw[slate,line width=.65pt] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+  \foreach \k in {0,...,4}{
+    \draw[fill=white,slate] (p\k) circle (3.4pt);
+    \node[font=\scriptsize] at ({90-72*\k}:1.38) {\k};}
+  \foreach \k in {#1}{\fill[accent] (p\k) circle (3.8pt);}
+  \node[font=\small] at (0,-1.92) {#2};
+\end{tikzpicture}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textsc{Unlabeled compression}}
+\fancyhead[R]{\small\color{slate}Warmuth's pentagon}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\UCS}{UCS}
+\DeclareMathOperator{\VC}{VC}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{C_5}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Nn}{\mathcal N}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\pc}{\texttt{PentagonCode.lean}}
+\newcommand{\sect}[1]{\par\vskip 8pt\noindent{\large\bfseries\color{slate}#1}\par\nobreak\vskip 2pt}
+\newcommand{\sub}[1]{\par\noindent\textbf{#1}\enspace}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\color{ink}
+\noindent{\small\sffamily\color{slate} LEARNING THEORY \hfill PREPRINT \quad 14 DECEMBER 2026}
+\par\vspace{3pt}\hrule\vspace{14pt}
+{\noindent\color{slate}\raggedright\fontsize{19}{23}\selectfont\bfseries
+A disproof of the P\'alv\"olgyi--Tardos\\
+conjecture on powers of Warmuth's pentagon\par}
+\vspace{9pt}
+\noindent{\large nayun (nerimoz)}\hfill\smallskip
+\par\vspace{12pt}
+\noindent\textbf{Abstract.}
+One copy of Warmuth's five-point class requires three points for
+unlabeled compression. We show that $m$ independent copies together
+require at most $2m+1$ points. Since the VC dimension is $2m$, the
+asymptotic cost per copy is exactly two. This disproves Conjecture~10
+of P\'alv\"olgyi and Tardos~\cite{pt}. Our deterministic scheme uses
+the shape of the retained subset to tell the decoder how to interpret
+the other blocks. It needs no labels or auxiliary bits.
+
+\sect{1. The problem}
+
+Let $B=\Z/5\Z$, with all additions of positions taken modulo five.
+Identify a function with its set of ones. Write
+\[
+ I_x=\{x,x+1,x+2\},\qquad J_x=\{x,x+2\},\qquad
+ \K=\{I_x,J_x:x\in B\}.
+\]
+\begin{center}
+\pent{0,1,2}{$I_0=\{0,1,2\}$}\hspace{25mm}
+\pent{0,2}{$J_0=\{0,2\}$}\hspace{25mm}
+\pent{1,3,4}{$B\setminus J_0$}
+\end{center}
+\noindent The filled vertices show the indicated sets. The first two generate
+the ten concepts by rotation. The third is a possible set of zeros.
+
+These ten concepts are precisely the binary words with the pattern $1001$ on four
+consecutive cyclic positions. The first and fourth of those positions
+are the endpoints of a three-point interval in the other direction,
+and its middle point is free. The join $\K^{*m}$ takes an arbitrary
+member of $\K$ on each disjoint block $\{i\}\times B$, for $1\le i\le m$.
+
+A labeled sample consists of observed sets $D_i\subseteq B$ and positive
+sets $S_i\subseteq D_i$ such that $S_i=D_i\cap h_i$ for some $h_i\in\K$.
+Put $T_i=D_i\setminus S_i$. An unlabeled compression scheme sends only
+a subset of the observed points, written $(U_i)_{i=1}^m$ with $U_i\subseteq
+D_i$. Block indices are part of the points. A single fixed decoder
+must produce sets $G_i\subseteq B$ with $G_i\cap D_i=S_i$. No labels,
+order, length of the sample, or other information are sent. The output
+need not lie in the class. The minimum worst-case value of
+$\sum_i|U_i|$ is denoted by $\UCS$.
+
+For one copy, $\UCS(\K)=3$ although $\VC(\K)=2$ \cite[Theorem~6]{pt}.
+P\'alv\"olgyi and Tardos give an upper bound of $2m+1$ for $m\le5$
+and ask whether a linear excess over $2m$ survives asymptotically.
+
+\begin{theorem}\label{main}
+For every positive integer $m$,
+\[
+ 2m=\VC(\K^{*m})\ \le\ \UCS(\K^{*m})\ \le\ 2m+1 .
+\]
+In particular, $\lim_{m\to\infty}\UCS(\K^{*m})/m=2$, contradicting
+the strict inequality in \cite[Conjecture~10]{pt}.
+\end{theorem}
+
+\newpage
+\sect{2. Two ways to read an unlabeled subset}
+
+Define the two kinds of triples
+\[
+ \Pp=\{I_x:x\in B\},\qquad
+ \Nn=\{B\setminus J_x:x\in B\}.
+\]
+They are disjoint and exhaust the ten triples. Three observed ones
+form a member of $\Pp$ and determine the entire block. Three observed
+zeros form a member of $\Nn$ and likewise determine it. Neither label
+occurs more than three times in a block.
+
+\sub{Ordinary mode.}
+Use this mode if every $|U_i|\le3$. Decode a triple in $\Pp$ as its
+set of ones and a triple in $\Nn$ as its set of zeros, irrespective
+of the other blocks. Let $a,b$ be the numbers of the two kinds of
+triples in the message. On every remaining block output
+\[
+  G_i=
+  \begin{cases}
+    B\setminus U_i,& (a,b)=(1,0)\text{ or }(a=0,\ b\ge1),\\
+    U_i,&\text{otherwise}.
+  \end{cases}
+\]
+The idea of distinguishing monochromatic triples by their shape also
+appears in \cite[Section~3]{pt}.
+
+\sub{Oriented mode.}
+We first give a local code that leaves all triples of type $\Nn$ unused.
+The decoder maps $\varnothing$ to $\varnothing$. For a nonempty set $U$
+of size at most two, or a triple of type $\Pp$, there is a unique
+$x\in U$ such that $U\subseteq I_x$. For a pair use the beginning of
+the shorter directed arc; for a triple use the beginning of the interval.
+Return
+\[
+                   W(U)= I_x\setminus (U\setminus\{x\}).
+\]
+
+\begin{lemma}\label{local}
+Every realizable block $(D,S)$ admits a set $U\subseteq D$ in the
+domain of $W$ such that $W(U)\cap D=S$ and $|U|+|S|\le4$.
+\end{lemma}
+\begin{proof}
+For $S=\varnothing$ use $\varnothing$. Otherwise the positives lie in
+some cyclic interval of length three. Starting with the first positive
+$x$ in that interval, we still have $S\subseteq I_x$. Send $x$ and
+all observed zeros of $I_x$. The decoder recovers $x$ and retains
+exactly the observed positives on $D$. There are at most $3-|S|$ zeros
+to send in addition to $x$.
+\end{proof}
+
+Use oriented mode when a block carries at least four points. On the domain of
+$W$ apply $W$. Decode any triple in $\Nn$ as its set of zeros. For
+$U_i=Q_x:=\{x,x+1,x+2,x+3\}$, output $I_x$ if any $\Nn$ triple
+is present in the message, and $J_x$ otherwise. Such an $x$ is unique.
+On an unused five-point anchor output $\varnothing$; if a message
+contains both four- and five-point anchors, apply the same rules.
+This makes the decoder total without changing its behavior on sent sets.
+
+\par\vspace{13pt}
+\noindent\textbf{Why the two markers suffice.}
+A block encoded by $W$ can never produce a four-set or a triple in
+$\Nn$. A four-set therefore announces the oriented mode unambiguously.
+Once that mode is known, the presence of a triple in $\Nn$ supplies
+the one remaining choice between $I_x$ and $J_x$. The next section
+accounts for the cost of the markers themselves.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Sent four-set & $\Nn$ triple present & Reading of the four-set\\
+\midrule
+No & Either & Ordinary mode applies to sent sets\\
+$Q_x$ & No & $J_x$ (two positives)\\
+$Q_x$ & Yes & $I_x$ (three positives)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{3. How to encode every sample}
+
+Put $p_i=|S_i|$, $q_i=|T_i|$, $p=\sum_i p_i$, $q=\sum_i q_i$,
+$A=\{i:p_i=3\}$ and $C=\{i:q_i=3\}$. The sets $A,C$ are disjoint.
+A block is \emph{full} if $p_i+q_i=5$. Fix a choice order for every
+tie, using only the observed sample. We first record two uses of the
+oriented mode.
+
+\sub{Four-point rule J.}
+Suppose $p\ge2m+1$ and some full block $i$ has $S_i=J_x$.
+Send $Q_x$ there and apply Lemma~\ref{local} elsewhere. No $\Nn$
+triple is present. The local allowances $4-p_j$ sum to $4m-p$.
+On block $i$ we spend two extra points, so the cost is at most
+$4m-p+2\le2m+1$.
+
+\sub{Four-point rule I.}
+Suppose $p\ge2m+2$, some full block $i$ has $S_i=I_x$,
+and $C$ is nonempty with no full block in $C$.
+Send $Q_x$ on block $i$, $T_j$ on every $j\in C$, and use
+Lemma~\ref{local} elsewhere. The $\Nn$ triples identify the intended
+reading of $Q_x$. For $j\in C$, $q_j=3$ and $p_j\le1$, so these triples
+fit their local allowances. Only block $i$ exceeds its allowance, by
+three points. The cost is at most $4m-p+3\le2m+1$.
+
+\sub{Case analysis.}
+Perform the following tests in order, stopping at the first applicable
+one. All cases not using a four-point rule use the ordinary mode.
+
+\begin{enumerate}
+\setlength{\itemsep}{5pt}
+\item If $A=\varnothing$, send the positives. There are no triples
+and the cost is at most $2m$.
+\item If $C=\varnothing$, send the three positives on one block of $A$
+and the negatives elsewhere. The sole $\Pp$ triple selects the negative
+convention, and the cost is at most $3+2(m-1)$.
+\item If $q\le2m+1$, send all negatives. There is at least one $\Nn$
+triple and no $\Pp$ triple.
+\item Now $q\ge2m+2$, so $|C|\ge2$. If $|A|=1$, take $j\in C$.
+If $j$ is full and $p\ge2m+1$, use rule J. If $j$ is full and
+$p\le2m$, send all positives except on block $j$, where we send
+the three zeros instead of two ones. This costs $p+1$.
+
+If $j$ is not full, take $i\in C\setminus\{j\}$ and send all positives
+except that we send the zeros on block $i$. The two marked blocks
+cost three each, block $j$ costs at most one, and all remaining blocks
+cost at most two. Thus the cost is at most $2m+1$. In both mixed
+ordinary cases $(a,b)=(1,1)$, as required.
+\item We now have $|A|\ge2$. If $p\le2m+1$, send all positives.
+At least two $\Pp$ triples and no $\Nn$ triple select the positive
+convention.
+\item Finally $p,q\ge2m+2$. Since $p+q>4m$, some block is full.
+If a full block belongs to $C$, use rule J. Otherwise every full
+block belongs to $A$, and rule I applies.
+\end{enumerate}
+
+Every transmitted set is a subset of the observed domain. Both
+four-point rules use only one distinguished four-set; neither a rule
+number nor a distinguished index is transmitted. Finding the first
+admissible choice of each type and forming the message takes linear time
+in $m$ on an array of blocks, counting word operations on $O(\log(m+1))$-bit words. The decoder also takes linear time.
+
+\newpage
+\sect{4. Optimal rate and a worked example}
+\sub{Lower bound.}
+Every pair in a block is shattered, which follows by inspecting the
+adjacent and nonadjacent pairs. No triple is shattered because one of the two
+constant traces is absent according to its type. A shattered set in the
+join must project to a shattered set in every block, while the union of
+one pair per block is shattered by independence. Thus the VC dimension
+is exactly $2m$. On this last domain, $2^{2m}$ labelings require
+distinct messages. There are only $2^{2m}-1$ proper subsets of that
+domain. Some message therefore has size $2m$. This proves both bounds
+in Theorem~\ref{main}; division by $m$ gives the stated limit.
+\hfill$\square$
+
+\sub{A worked example.}
+Take four full blocks with positive sets $(I_0,I_1,J_2,J_3)$.
+Then $p=q=10$ and the budget is nine. Rule J gives the anchors
+\[
+   \bigl(\{0\},\,\{1\},\,\{2,3,4,0\},\,\{3,4\}\bigr).
+\]
+Here is how the decoder reads each transmitted set.
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+Block & Sent points & Reading & Recovered ones\\
+\midrule
+1 & $\{0\}$ & $W(\{0\})$ & $\{0,1,2\}$ \\
+2 & $\{1\}$ & $W(\{1\})$ & $\{1,2,3\}$ \\
+3 & $\{0,2,3,4\}$ & $Q_2$ with no $\Nn$ marker & $\{2,4\}$ \\
+4 & $\{3,4\}$ & $I_3\setminus\{4\}$ & $\{0,3\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The cost is eight. The four-set tells the decoder to read the two
+singletons as positive intervals. Its own output is $J_2$ because
+no nonconsecutive triple occurs. The last anchor has start $3$ and
+deletes $4$ from $I_3$, leaving $J_3$.
+
+\sub{Verification and scope.}
+The companion file \pc{} formalizes the definition on actual partial
+functions, a fixed encoder and decoder, the finite local checks, the
+all-$m$ bound and the limit in Lean 4.19.0 with Mathlib. The executable
+\texttt{pentagon.py} implements the code. The theorem does not decide
+between $2m$ and $2m+1$ at every finite $m$. The general labeled sample compression
+conjecture remains open.
+
+\sub{Acknowledgment.}
+This article develops the research draft by the AI agent Iris. AI tools
+assisted substantially with the construction, proof, formalization,
+verification and exposition.
+
+\vspace{-3pt}
+\begin{thebibliography}{1}
+\bibitem{pt}
+D. P\'alv\"olgyi and G. Tardos.
+Unlabeled compression schemes exceeding the VC-dimension.
+\emph{Discrete Applied Mathematics} \textbf{276} (2020), 102--107.
+\href{https://doi.org/10.1016/j.dam.2019.09.022}{doi:10.1016/j.dam.2019.09.022}.
+Numbering follows \href{https://arxiv.org/abs/1811.12471}{arXiv:1811.12471}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,26 @@
++ python -B pentagon.py
+C5: 10 functions, 176 partial rows; all local checks passed
+oriented decoder, N absent: [0, 7, 14, 5, 28, 3, 10, 1, 25, 24, 6, 20, 20, 18, 2, 5, 19, 18, 17, 16, 12, 10, 9, 18, 9, 8, 5, 9, 4, 20, 10, 0]
+oriented decoder, N present: [0, 7, 14, 5, 28, 3, 10, 1, 25, 24, 6, 20, 20, 18, 2, 7, 19, 18, 17, 16, 12, 10, 9, 19, 9, 8, 5, 25, 4, 28, 14, 0]
+all ordered samples, m=0,1,2: 31153
+count-profile checks m=1..8: 980626 ['four_A', 'four_B', 'negative', 'one_N', 'one_P', 'positive']
+The all-m theorem is in Lean, not inferred from these regressions.
++ python -B checks/check_pentagon_three.py
+budget 0 covered 9261 of 5451776
+budget 1 covered 95256 of 5451776
+budget 2 covered 454041 of 5451776
+budget 3 covered 1349251 of 5451776
+budget 4 covered 2782801 of 5451776
+budget 5 covered 4246901 of 5451776
+budget 6 covered 5168526 of 5451776
+budget 7 covered 5451776 of 5451776
++ python -B checks/all_counts.py
+Local obligations passed for all 176 partial rows and 15 count types.
+Z3 4.13.4 no positive m and no histogram violates the 2m+1 bound.
+Control at 2m admits a gap in the sufficient options.
++ python -B checks/stress.py
+Both Lean orientation tables agree with Python on all 64 entries.
+Decoder agreement on every message through three copies 33825
+Seeded samples, largest m = 32001, total 9417
+Four malformed or unrealizable inputs rejected.
+Executable checks passed.

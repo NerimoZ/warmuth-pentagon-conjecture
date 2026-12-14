@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify the commit you checked."
+type: software
+title: "A disproof of the Pálvölgyi–Tardos conjecture on powers of Warmuth’s pentagon"
+authors:
+  - name: "nayun (nerimoz)"
+    website: "https://github.com/NerimoZ"
+repository-code: "https://github.com/NerimoZ/warmuth-pentagon-conjecture"
+version: "0.1.0"
+date-released: 2026-12-14
+keywords:
+  - unlabeled sample compression
+  - VC dimension
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "A disproof of the Pálvölgyi–Tardos conjecture on powers of Warmuth’s pentagon"
+  authors:
+    - name: "nayun (nerimoz)"
+  year: 2026
+  version: "0.1.0"
+  notes: "Preprint with a Lean formalization. Developed from the Iris research draft."
