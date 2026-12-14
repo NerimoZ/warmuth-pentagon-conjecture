@@ -2,7 +2,7 @@
 
 **nayun (nerimoz)** · Research preprint · 14 December 2026
 
-[Four-page paper](paper/PentagonCode.pdf) · [Read the proof here](PROOF.md) · [Lean 4 proof](PentagonCode.lean) · [Reproduce the checks](VERIFICATION.md) · [LaTeX](paper/PentagonCode.tex)
+[Zenodo · DOI 10.5281/zenodo.25175825](https://doi.org/10.5281/zenodo.25175825) · [Four-page paper](paper/PentagonCode.pdf) · [Read the proof here](PROOF.md) · [Lean 4 proof](PentagonCode.lean) · [Reproduce the checks](VERIFICATION.md) · [LaTeX](paper/PentagonCode.tex) · [Licenses](#licenses)
 
 A single copy of Warmuth’s class requires three points for unlabeled compression. For a thousand independent copies, **2,001 points suffice and at least 2,000 are necessary**. The cost of the excess is at most one point across the entire collection.
 
@@ -45,3 +45,9 @@ The independent decoder covers all **5,451,776** ordered realizable partial samp
 D. Pálvölgyi and G. Tardos, *Unlabeled compression schemes exceeding the VC-dimension*, Discrete Applied Mathematics **276** (2020), 102–107. [Journal](https://doi.org/10.1016/j.dam.2019.09.022) · [Preprint](https://arxiv.org/abs/1811.12471). The numbering here follows the preprint.
 
 AI assistance was substantial in the initial draft, mathematics, formalization, implementation and exposition. Independent expert review is welcome. Please identify the commit you review. No priority claim is made.
+
+## Licenses
+
+The article (PDF and LaTeX) and the original Markdown documentation are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Credit nayun (nerimoz), link to the license and indicate any changes.
+
+The original Lean and Python code is licensed under the [MIT License](LICENSE-MIT.txt). Retain the copyright and permission notices when redistributing the code or substantial portions of it.
